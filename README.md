@@ -106,6 +106,21 @@ Yes, really. Claude and I had a lovely chat, and now this exists. You're welcome
 
 Or just grab the APK from [Releases](https://github.com/dreygur/yt-kids-safe/releases).
 
+## Installing on Amazon Fire tablets
+
+Fire tablets are a great cheap kids' device, and this app runs on them without
+needing Google Play Services. Since it isn't in the Amazon Appstore, sideload it:
+
+1. On the Fire tablet, go to **Settings → Security & Privacy** and enable
+   **Apps from Unknown Sources** (on older Fire OS it's **Device Options →
+   Developer Options**).
+2. Download the APK from [Releases](https://github.com/dreygur/yt-kids-safe/releases)
+   using the tablet's Silk browser, or transfer it over USB.
+3. Open the downloaded file and tap **Install**.
+
+Runs on Fire OS 7 and Fire OS 8 tablets (2019 and newer). The app declares all
+hardware features as optional, so it won't be filtered out on any Fire model.
+
 ## Setup
 
 1. Install the app
