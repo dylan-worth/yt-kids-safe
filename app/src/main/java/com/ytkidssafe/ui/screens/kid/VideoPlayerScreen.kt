@@ -2,9 +2,9 @@ package com.ytkidssafe.ui.screens.kid
 
 import android.app.Activity
 import android.content.pm.ActivityInfo
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -89,9 +89,11 @@ fun VideoPlayerScreen(
         // Hide status bar
         activity?.window?.let { window ->
             WindowCompat.setDecorFitsSystemWindows(window, false)
-            window.insetsController?.apply {
-                hide(WindowInsets.Type.statusBars())
-                systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            // Compat controller: window.insetsController only exists on API 30+
+            // and crashes older devices such as Fire OS 7 (API 28).
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                hide(WindowInsetsCompat.Type.statusBars())
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
         }
 
@@ -100,7 +102,8 @@ fun VideoPlayerScreen(
             // Restore status bar
             activity?.window?.let { window ->
                 WindowCompat.setDecorFitsSystemWindows(window, true)
-                window.insetsController?.show(WindowInsets.Type.statusBars())
+                WindowCompat.getInsetsController(window, window.decorView)
+                    .show(WindowInsetsCompat.Type.statusBars())
             }
         }
     }
